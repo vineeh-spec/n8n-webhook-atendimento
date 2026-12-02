@@ -121,6 +121,29 @@
       "id": "97ff8124-8462-4eba-9398-062a61e5a491",
       "name": "Send message",
       "webhookId": "09cd0455-3f3c-4f90-b1b1-f971d8f9b3c9"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        352,
+        -176
+      ],
+      "id": "0880e2ca-2fd6-450c-bd6f-0c35a7707501",
+      "name": "Log de mensagens (Google Sheets)"
     }
   ],
   "pinData": {},
@@ -170,6 +193,11 @@
             "node": "AI Agent",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Log de mensagens (Google Sheets)",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -180,7 +208,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "976264f6-148a-4caf-8b7d-31db8b87347a",
+  "versionId": "0481338c-0c8b-481a-a29e-bf9d0200fea1",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "fc517d279e579f3d46c72106a46706a5334a6b6f9f9aa1836f778954c59247b6"
