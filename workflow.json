@@ -1,0 +1,59 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "cc76d954-0a6c-479e-94e3-e9bb922ebc4f",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9254fe16-b7c9-4e0a-a491-abebaf4eaf21",
+      "name": "Webhook",
+      "webhookId": "cc76d954-0a6c-479e-94e3-e9bb922ebc4f"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "Olá, recebi sua mensagem!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "71aa816d-7bb6-41f8-8792-6c42fdbff017",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {},
+  "nodeGroups": [],
+  "tags": []
+}
