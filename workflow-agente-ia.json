@@ -73,6 +73,20 @@
           "__aiGatewayManaged": true
         }
       }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{  $json.body.sessionId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "a03d7590-94eb-43ea-b3dc-b2bcd6de105f",
+      "name": "Simple Memory"
     }
   ],
   "pinData": {},
@@ -109,6 +123,17 @@
           }
         ]
       ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -116,7 +141,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "b5c16a88-b733-4f92-818a-48431af2cae9",
+  "versionId": "994266d5-e875-4254-b697-b786654a68b7",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "fc517d279e579f3d46c72106a46706a5334a6b6f9f9aa1836f778954c59247b6"
