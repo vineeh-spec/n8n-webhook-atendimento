@@ -12,7 +12,7 @@
       "typeVersion": 2.2,
       "position": [
         0,
-        0
+        -256
       ],
       "id": "9254fe16-b7c9-4e0a-a491-abebaf4eaf21",
       "name": "Webhook",
@@ -28,7 +28,7 @@
       "typeVersion": 1.5,
       "position": [
         608,
-        0
+        -256
       ],
       "id": "71aa816d-7bb6-41f8-8792-6c42fdbff017",
       "name": "Respond to Webhook"
@@ -36,7 +36,7 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "={{ $json.body.mensagem }}",
+        "text": "={{ $json.body?.mensagem ?? $json.messages?.[0]?.text?.body }}",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
@@ -77,7 +77,7 @@
     {
       "parameters": {
         "sessionIdType": "customKey",
-        "sessionKey": "={{  $json.body.sessionId }}"
+        "sessionKey": "={{ $json.body?.sessionId ?? $json.messages?.[0]?.from }}"
       },
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
@@ -87,26 +87,54 @@
       ],
       "id": "a03d7590-94eb-43ea-b3dc-b2bcd6de105f",
       "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        0
+      ],
+      "id": "45b22a57-4859-48fc-a5f1-fddce3fa0e6f",
+      "name": "WhatsApp Trigger",
+      "webhookId": "9ab85aed-ada7-4d6d-8419-348604d11d8d"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "recipientPhoneNumber": "={{ $('WhatsApp Trigger').item.json.messages[0].from }}",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        0
+      ],
+      "id": "97ff8124-8462-4eba-9398-062a61e5a491",
+      "name": "Send message",
+      "webhookId": "09cd0455-3f3c-4f90-b1b1-f971d8f9b3c9"
     }
   ],
   "pinData": {},
   "connections": {
     "Webhook": {
       "main": [
-        [
-          {
-            "node": "AI Agent",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        []
       ]
     },
     "AI Agent": {
       "main": [
         [
           {
-            "node": "Respond to Webhook",
+            "node": "Send message",
             "type": "main",
             "index": 0
           }
@@ -134,6 +162,17 @@
           }
         ]
       ]
+    },
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -141,7 +180,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "994266d5-e875-4254-b697-b786654a68b7",
+  "versionId": "976264f6-148a-4caf-8b7d-31db8b87347a",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "fc517d279e579f3d46c72106a46706a5334a6b6f9f9aa1836f778954c59247b6"
